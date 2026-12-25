@@ -71,3 +71,11 @@ rag/
 # LLM API keys
 *.key
 *.secret
+
+# Chapter 3: generated indexes, summary caches and search results
+/code/C3/llamaindex_index_store/
+/code/C3/movie_summaries.json
+/code/C3/movie_summaries.json.tmp
+/code/C3/movie_schema_summaries.json
+/code/C3/movie_schema_summaries.json.tmp
+/data/C3/search_result.png
