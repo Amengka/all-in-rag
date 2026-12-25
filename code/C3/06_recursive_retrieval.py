@@ -27,7 +27,7 @@ for sheet_name in xls.sheet_names:
     df = pd.read_excel(xls, sheet_name=sheet_name)
     
     # 为当前工作表（DataFrame）创建一个 PandasQueryEngine
-    query_engine = PandasQueryEngine(df=df, llm=Settings.llm, verbose=True)
+    sheet_query_engine  = PandasQueryEngine(df=df, llm=Settings.llm, verbose=True)
     
     # 为当前工作表创建一个摘要节点（IndexNode）
     year = sheet_name.replace('年份_', '')
@@ -36,7 +36,7 @@ for sheet_name in xls.sheet_names:
     all_nodes.append(node)
     
     # 存储工作表名称到其查询引擎的映射
-    df_query_engines[sheet_name] = query_engine
+    df_query_engines[sheet_name] = sheet_query_engine 
 
 # 2. 创建顶层索引（只包含摘要节点）
 vector_index = VectorStoreIndex(all_nodes)

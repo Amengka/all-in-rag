@@ -35,3 +35,19 @@ print(f"\n查询: '{query}'")
 print("相似度最高的文档:")
 for doc in results:
     print(f"- {doc.page_content}")
+
+# 4. 使用 Retriever 检索，复用上面加载的 FAISS 索引和同一个问题。
+# 上面的 similarity_search(query, k=1) 在搜索时传入 k。
+# 这里先配置检索器，之后可以用同一套参数查询不同的问题。
+retriever = loaded_vectorstore.as_retriever(
+    search_type="similarity",  # 使用与上面相同的相似度搜索
+    search_kwargs={"k": 1},    # 返回最相关的 1 条文档
+)
+
+# 调用 invoke 时才执行检索。两种写法都返回 Document 列表。
+retriever_results = retriever.invoke(query)
+
+print(f"\nRetriever 查询: '{query}'")
+print("相似度最高的文档:")
+for doc in retriever_results:
+    print(f"- {doc.page_content}")
